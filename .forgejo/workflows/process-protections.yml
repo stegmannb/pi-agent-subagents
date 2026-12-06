@@ -15,7 +15,7 @@ env:
 jobs:
   process-protections-suite:
     name: process-protections-${{ matrix.suite }}
-    runs-on: [k8s-executor-medium, amd64]
+    runs-on: [ci-large, amd64]
     # Enclose the 40-minute VM budget plus build and artifact handling.
     timeout-minutes: 60
     strategy:
@@ -60,7 +60,7 @@ jobs:
   process-protections:
     needs: [process-protections-suite]
     if: always()
-    runs-on: [k8s-executor-medium, amd64]
+    runs-on: [ci-large, amd64]
     timeout-minutes: 45
     steps:
       - name: Require every protection suite to succeed
